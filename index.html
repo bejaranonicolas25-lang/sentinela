@@ -1,28 +1,77 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MI NUBE - JEFE</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Panel de control y gestión privada - MI NUBE">
+  <title>MI NUBE — Panel de Control</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<input id="usuario" placeholder="Usuario">
-<input id="clave" type="password" placeholder="Contraseña">
-<button onclick="entrar()">Entrar</button>
-<button onclick="crearCuenta()">Crear primera cuenta</button>
-<button onclick="olvidar()">Olvidé contraseña</button>
-<p id="msg"></p>
+  <main class="app-container">
+    <!-- Módulo de Autenticación -->
+    <section id="auth-section" class="card" aria-labelledby="auth-title">
+      <header class="card-header">
+        <h1 id="auth-title">MI NUBE — Acceso</h1>
+        <p class="subtitle">Identificación del Administrador</p>
+      </header>
 
-<button onclick="hablar('¡JEFE! ¡Te estoy alcanzando!')">Voz 1 - Centinela</button>
-<button onclick="hablar('¡Corran! ¡Que no nos agarre!')">Voz 2 - Corredores</button>
-<button onclick="hablar('¡Trueno! ¡Cuidado JEFE!')">Voz 3 - Trueno</button>
+      <form id="auth-form" autocomplete="off">
+        <div class="form-group">
+          <label for="usuario">Usuario</label>
+          <input type="text" id="usuario" name="usuario" required minlength="4" placeholder="Ingresa tu usuario">
+        </div>
 
-<canvas id="canvasMP4"></canvas>
+        <div class="form-group">
+          <label for="clave">Contraseña</label>
+          <input type="password" id="clave" name="clave" required minlength="8" placeholder="••••••••">
+        </div>
 
-<script src="app.js"></script>
-<script src="canvas.js"></script>
-<script src="conector.js"></script>
+        <div class="button-group">
+          <button type="submit" id="btn-login" class="btn primary">Iniciar Sesión</button>
+          <button type="button" id="btn-register" class="btn secondary">Crear Cuenta Maestra</button>
+        </div>
+
+        <button type="button" id="btn-recover" class="btn link">Recuperar acceso</button>
+      </form>
+
+      <div id="msg" role="alert" aria-live="polite" class="status-msg"></div>
+    </section>
+
+    <!-- Módulo Operativo (Oculto hasta autenticar con JWT real) -->
+    <section id="dashboard-section" class="card hidden" aria-labelledby="dash-title">
+      <header class="card-header row-between">
+        <h2 id="dash-title">Consola de Comandos</h2>
+        <button type="button" id="btn-logout" class="btn danger small">Cerrar Sesión</button>
+      </header>
+
+      <div class="voice-controls">
+        <h3>Síntesis de Voz en Tiempo Real</h3>
+        <div class="button-grid">
+          <button type="button" class="btn voice-btn" data-pitch="0.8" data-rate="1.0" data-text="¡JEFE! ¡Te estoy alcanzando!">
+            Voz 1 — Centinela
+          </button>
+          <button type="button" class="btn voice-btn" data-pitch="1.3" data-rate="1.25" data-text="¡Corran! ¡Que no nos agarre!">
+            Voz 2 — Corredores
+          </button>
+          <button type="button" class="btn voice-btn" data-pitch="0.6" data-rate="0.9" data-text="¡Trueno! ¡Cuidado JEFE!">
+            Voz 3 — Trueno
+          </button>
+        </div>
+      </div>
+
+      <div class="canvas-wrapper">
+        <h3>Renderizado y Captura de Video Real</h3>
+        <canvas id="canvasMP4" width="640" height="360"></canvas>
+        <div class="button-group">
+          <button type="button" id="btn-record" class="btn primary">Grabar Video Real (.webm)</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
 </body>
-</html>
+  </html>
+  
