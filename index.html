@@ -1,96 +1,173 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' http://localhost:3000; script-src 'self' https://cdn.jsdelivr.net; style-src 'self';">
-  <meta name="theme-color" content="#0f172a">
-  <title>MI NUBE — Núcleo Operativo</title>
-  <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CITAS - Encuentra tu match</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#111;color:white}
+header{background:#ff2e63;padding:15px;text-align:center;font-size:22px;font-weight:bold}
+.container{max-width:420px;margin:auto;padding:15px}
+.card{background:#222;border-radius:20px;overflow:hidden;text-align:center;padding-bottom:15px}
+.card img{width:100%;height:320px;object-fit:cover}
+.card h2{margin:10px 0 0}
+.card p{color:#ccc;margin:5px 15px}
+.btns{display:flex;justify-content:center;gap:15px;margin-top:15px}
+button{border:none;padding:14px 20px;border-radius:50px;font-size:16px;font-weight:bold;cursor:pointer}
+.no{background:#444;color:white}
+.si{background:#ff2e63;color:white}
+.chat-btn{background:#00c853;color:white;width:100%;margin-top:10px}
+input,select,textarea{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:none}
+.box{background:#222;padding:15px;border-radius:15px;margin-top:15px}
+.mensaje{background:#333;padding:10px;border-radius:10px;margin:5px 0}
+.mio{background:#ff2e63}
+.pay{background:#1e1e1e;padding:12px;border-radius:12px;margin:8px 0;border:1px solid #444}
+.hidden{display:none}
+.small{font-size:13px;color:#aaa;text-align:center}
+</style>
 </head>
 <body>
+<header>❤️ CITAS - Tu Match</header>
+<div class="container">
 
-  <main class="app-container">
-    <!-- Indicador de estado de conexión real -->
-    <div class="system-bar">
-      <span id="connection-status" class="badge offline">Verificando nodo...</span>
-      <span id="clock-display" class="mono">00:00:00</span>
-    </div>
+<!-- PANTALLA 1: REGISTRO -->
+<div id="pantalla-registro">
+  <h2>Crear cuenta</h2>
+  <p>Solo mayores de 18 años</p>
+  <input id="nombre" placeholder="Tu nombre">
+  <input id="edad" type="number" placeholder="Tu edad">
+  <select id="ciudad">
+    <option>La Plata</option>
+    <option>Buenos Aires</option>
+    <option>Córdoba</option>
+    <option>Rosario</option>
+    <option>Otra ciudad</option>
+  </select>
+  <input id="foto" placeholder="Link de tu foto (opcional)">
+  <textarea id="bio" placeholder="Contame algo de vos..."></textarea>
+  <button class="si" style="width:100%" onclick="entrar()">Entrar a ver perfiles ➡️</button>
+  <p class="small">Al entrar aceptás ser mayor de 18 y respetar a los demás. Sin acoso, sin estafas.</p>
+</div>
 
-    <!-- Módulo de Autenticación -->
-    <section id="auth-section" class="card" aria-labelledby="auth-title">
-      <header class="card-header">
-        <h1 id="auth-title">MI NUBE — Núcleo</h1>
-        <p class="subtitle">Autenticación Criptográfica Local</p>
-      </header>
+<!-- PANTALLA 2: PERFILES -->
+<div id="pantalla-perfiles" class="hidden">
+  <div class="card">
+    <img id="fotoPerfil" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=500">
+    <h2 id="nombrePerfil">Sofía, 24</h2>
+    <p id="bioPerfil">Me gusta el mate, salir a caminar y conocer gente copada. La Plata 📍</p>
+  </div>
+  <div class="btns">
+    <button class="no" onclick="pasar()">✖️ Pasar</button>
+    <button class="si" onclick="megusta()">❤️ Me gusta</button>
+  </div>
+  <button class="chat-btn" onclick="verChat()">💬 Ver mi Chat Privado</button>
+  <button class="chat-btn" style="background:#ff9800" onclick="verPagos()">💰 Ser VIP - Pagos</button>
+  <p class="small" id="contador">Perfil 1 de 3</p>
+</div>
 
-      <form id="auth-form" autocomplete="off">
-        <div class="form-group">
-          <label for="usuario">Identificador</label>
-          <input type="text" id="usuario" name="usuario" required minlength="4" maxlength="32" pattern="[a-zA-Z0-9_-]+" placeholder="Usuario administrador">
-        </div>
+<!-- PANTALLA 3: CHAT -->
+<div id="pantalla-chat" class="hidden">
+  <h2>💬 Chat Privado</h2>
+  <p id="chatCon">Chateando con Sofía</p>
+  <div id="mensajes">
+    <div class="mensaje">Hola! Vi tu perfil, me gustó 😊</div>
+    <div class="mensaje mio">Hola! Gracias, el tuyo también!</div>
+  </div>
+  <input id="textoChat" placeholder="Escribí tu mensaje...">
+  <button class="si" style="width:100%" onclick="enviar()">Enviar</button>
+  <button class="no" style="width:100%;margin-top:10px" onclick="volver()">⬅️ Volver a perfiles</button>
+  <p class="small">Chat seguro: No compartas plata, claves ni ubicación exacta.</p>
+</div>
 
-        <div class="form-group">
-          <label for="clave">Clave Maestra</label>
-          <input type="password" id="clave" name="clave" required minlength="10" placeholder="Mínimo 10 caracteres">
-        </div>
-
-        <div class="button-group">
-          <button type="submit" id="btn-login" class="btn primary">Autenticar</button>
-          <button type="button" id="btn-register" class="btn secondary">Inicializar Sistema</button>
-        </div>
-
-        <button type="button" id="btn-recover" class="btn link">Protocolo de recuperación</button>
-      </form>
-
-      <div id="msg" role="alert" aria-live="polite" class="status-msg"></div>
-    </section>
-
-    <!-- Módulo Operativo -->
-    <section id="dashboard-section" class="card hidden" aria-labelledby="dash-title">
-      <header class="card-header row-between">
-        <div>
-          <h2 id="dash-title">Consola de Comandos</h2>
-          <p class="subtitle" id="active-user-label">Sesión verificada</p>
-        </div>
-        <button type="button" id="btn-logout" class="btn danger small">Desconectar</button>
-      </header>
-
-      <!-- Síntesis de Voz Hardware/SO -->
-      <div class="voice-controls">
-        <div class="row-between">
-          <h3>Motor de Síntesis Vocal</h3>
-          <select id="voice-select" aria-label="Seleccionar motor de voz del sistema"></select>
-        </div>
-        <div class="button-grid">
-          <button type="button" class="btn voice-btn" data-pitch="0.85" data-rate="1.05" data-text="¡JEFE! ¡Te estoy alcanzando!">
-            Voz 1 — Centinela
-          </button>
-          <button type="button" class="btn voice-btn" data-pitch="1.35" data-rate="1.25" data-text="¡Corran! ¡Que no nos agarre!">
-            Voz 2 — Corredores
-          </button>
-          <button type="button" class="btn voice-btn" data-pitch="0.6" data-rate="0.9" data-text="¡Trueno! ¡Cuidado JEFE!">
-            Voz 3 — Trueno
-          </button>
-        </div>
-      </div>
-
-      <!-- Codificador MP4 Real por Hardware (WebCodecs) -->
-      <div class="canvas-wrapper">
-        <div class="row-between">
-          <h3>Renderizado y Codificador MP4 (H.264)</h3>
-          <span id="fps-counter" class="mono">60 FPS</span>
-        </div>
-        <canvas id="canvasMP4" width="1280" height="720"></canvas>
-        <div class="button-group">
-          <button type="button" id="btn-record-mp4" class="btn primary">Exportar MP4 Real (5s H.264)</button>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <script type="module" src="app.js"></script>
-</body>
-  </html>
+<!-- PANTALLA 4: PAGOS -->
+<div id="pantalla-pagos" class="hidden">
+  <h2>💰 Ser VIP - $2.500 / mes</h2>
+  <p>Con VIP podés: ver quién te dio like, chatear sin límite y aparecer primero.</p>
   
+  <div class="pay">
+    <b>🇦🇷 PAGAR EN PESOS</b><br>
+    Con Mercado Pago, billetera virtual, transferencia.
+    <br><br>
+    <button style="background:#009ee3;color:white;width:100%" onclick="alert('Acá va tu link de Mercado Pago')">Pagar con Mercado Pago</button>
+  </div>
+
+  <div class="pay">
+    <b>🇺🇸 PAGAR EN DÓLARES</b><br>
+    Con PayPal, Stripe o billetera en dólares.
+    <br><br>
+    <button style="background:#003087;color:white;width:100%" onclick="alert('Acá va tu link de PayPal / Stripe')">Pagar en Dólares - 5 USD</button>
+  </div>
+
+  <div class="pay">
+    <b>🪙 PAGAR EN CRIPTO</b><br>
+    Con USDT - Billetera Lemon, Belo, Binance.
+    <br><br>
+    <b>Tu billetera USDT:</b><br>
+    <span style="color:#00e676">TU_DIRECCION_USDT_AQUI</span>
+    <br><br>
+    <button style="background:#f0b90b;color:black;width:100%" onclick="alert('Copiá la dirección USDT y pagá 5 USDT')">Pagar 5 USDT</button>
+  </div>
+
+  <button class="no" style="width:100%;margin-top:10px" onclick="volver()">⬅️ Volver</button>
+  <p class="small">Pagos seguros. Nunca te pedimos tu clave de billetera.</p>
+</div>
+
+</div>
+
+<script>
+let perfiles = [
+  {nombre:"Sofía, 24", bio:"Me gusta el mate, salir a caminar y conocer gente copada. La Plata 📍", foto:"https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=500"},
+  {nombre:"Martina, 27", bio:"Amo viajar, la música y el gym. Busco algo serio.", foto:"https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=500"},
+  {nombre:"Camila, 22", bio:"Estudio, trabajo y me río mucho. ¿Charlamos?", foto:"https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500"}
+];
+let indice = 0;
+
+function entrar(){
+  let n = document.getElementById('nombre').value;
+  let e = document.getElementById('edad').value;
+  if(!n || !e){ alert('Poné tu nombre y edad'); return; }
+  if(e < 18){ alert('Tenés que ser mayor de 18'); return; }
+  document.getElementById('pantalla-registro').classList.add('hidden');
+  document.getElementById('pantalla-perfiles').classList.remove('hidden');
+  mostrar();
+}
+function mostrar(){
+  if(indice >= perfiles.length){ indice = 0; }
+  document.getElementById('fotoPerfil').src = perfiles[indice].foto;
+  document.getElementById('nombrePerfil').innerText = perfiles[indice].nombre;
+  document.getElementById('bioPerfil').innerText = perfiles[indice].bio;
+  document.getElementById('contador').innerText = "Perfil " + (indice+1) + " de " + perfiles.length;
+  document.getElementById('chatCon').innerText = "Chateando con " + perfiles[indice].nombre;
+}
+function pasar(){ indice++; mostrar(); }
+function megusta(){
+  alert("¡MATCH! ❤️ A " + perfiles[indice].nombre + " también le gustaste. Ya podés chatear.");
+  verChat();
+}
+function verChat(){
+  document.getElementById('pantalla-perfiles').classList.add('hidden');
+  document.getElementById('pantalla-pagos').classList.add('hidden');
+  document.getElementById('pantalla-chat').classList.remove('hidden');
+}
+function verPagos(){
+  document.getElementById('pantalla-perfiles').classList.add('hidden');
+  document.getElementById('pantalla-pagos').classList.remove('hidden');
+}
+function volver(){
+  document.getElementById('pantalla-chat').classList.add('hidden');
+  document.getElementById('pantalla-pagos').classList.add('hidden');
+  document.getElementById('pantalla-perfiles').classList.remove('hidden');
+}
+function enviar(){
+  let t = document.getElementById('textoChat').value;
+  if(!t) return;
+  let div = document.createElement('div');
+  div.className = 'mensaje mio';
+  div.innerText = t;
+  document.getElementById('mensajes').appendChild(div);
+  document.getElementById('textoChat').value = '';
+}
+</script>
+</body>
+      </html>
