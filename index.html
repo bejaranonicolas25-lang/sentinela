@@ -63,6 +63,7 @@ input,select,textarea{width:100%;padding:12px;margin:8px 0;border-radius:10px;bo
   </div>
   <button class="chat-btn" onclick="verChat()">💬 Ver mi Chat Privado</button>
   <button class="chat-btn" style="background:#ff9800" onclick="verPagos()">💰 Ser VIP - Pagos</button>
+  <button class="chat-btn" style="background:#333" onclick="cerrarSesion()">Cerrar sesión</button>
   <p class="small" id="contador">Perfil 1 de 3</p>
 </div>
 
@@ -77,6 +78,7 @@ input,select,textarea{width:100%;padding:12px;margin:8px 0;border-radius:10px;bo
   <input id="textoChat" placeholder="Escribí tu mensaje...">
   <button class="si" style="width:100%" onclick="enviar()">Enviar</button>
   <button class="no" style="width:100%;margin-top:10px" onclick="volver()">⬅️ Volver a perfiles</button>
+  <button style="background:#ff1744;color:white;width:100%;margin-top:10px;border-radius:50px;padding:14px;font-weight:bold" onclick="denunciar()">🚨 Denunciar / Bloquear a esta persona</button>
   <p class="small">Chat seguro: No compartas plata, claves ni ubicación exacta.</p>
 </div>
 
@@ -89,14 +91,14 @@ input,select,textarea{width:100%;padding:12px;margin:8px 0;border-radius:10px;bo
     <b>🇦🇷 PAGAR EN PESOS</b><br>
     Con Mercado Pago, billetera virtual, transferencia.
     <br><br>
-    <button style="background:#009ee3;color:white;width:100%" onclick="alert('Acá va tu link de Mercado Pago')">Pagar con Mercado Pago</button>
+    <button style="background:#009ee3;color:white;width:100%" onclick="pagarPesos()">Pagar con Mercado Pago</button>
   </div>
 
   <div class="pay">
     <b>🇺🇸 PAGAR EN DÓLARES</b><br>
     Con PayPal, Stripe o billetera en dólares.
     <br><br>
-    <button style="background:#003087;color:white;width:100%" onclick="alert('Acá va tu link de PayPal / Stripe')">Pagar en Dólares - 5 USD</button>
+    <button style="background:#003087;color:white;width:100%" onclick="pagarDolares()">Pagar en Dólares - 5 USD</button>
   </div>
 
   <div class="pay">
@@ -106,7 +108,7 @@ input,select,textarea{width:100%;padding:12px;margin:8px 0;border-radius:10px;bo
     <b>Tu billetera USDT:</b><br>
     <span style="color:#00e676">TU_DIRECCION_USDT_AQUI</span>
     <br><br>
-    <button style="background:#f0b90b;color:black;width:100%" onclick="alert('Copiá la dirección USDT y pagá 5 USDT')">Pagar 5 USDT</button>
+    <button style="background:#f0b90b;color:black;width:100%" onclick="pagarCripto()">Pagar 5 USDT</button>
   </div>
 
   <button class="no" style="width:100%;margin-top:10px" onclick="volver()">⬅️ Volver</button>
@@ -123,51 +125,20 @@ let perfiles = [
 ];
 let indice = 0;
 
+// ===== TUS LINKS DE PAGO - CAMBIALOS ACA =====
+let LINK_MERCADO_PAGO = "TU_LINK_DE_MERCADO_PAGO_AQUI";
+let LINK_DOLARES = "TU_LINK_DE_PAYPAL_O_STRIPE_AQUI";
+let DIRECCION_USDT = "TU_DIRECCION_USDT_AQUI";
+
 function entrar(){
   let n = document.getElementById('nombre').value;
   let e = document.getElementById('edad').value;
   if(!n || !e){ alert('Poné tu nombre y edad'); return; }
   if(e < 18){ alert('Tenés que ser mayor de 18'); return; }
+  localStorage.setItem('miCuenta', n);
   document.getElementById('pantalla-registro').classList.add('hidden');
   document.getElementById('pantalla-perfiles').classList.remove('hidden');
   mostrar();
 }
 function mostrar(){
-  if(indice >= perfiles.length){ indice = 0; }
-  document.getElementById('fotoPerfil').src = perfiles[indice].foto;
-  document.getElementById('nombrePerfil').innerText = perfiles[indice].nombre;
-  document.getElementById('bioPerfil').innerText = perfiles[indice].bio;
-  document.getElementById('contador').innerText = "Perfil " + (indice+1) + " de " + perfiles.length;
-  document.getElementById('chatCon').innerText = "Chateando con " + perfiles[indice].nombre;
-}
-function pasar(){ indice++; mostrar(); }
-function megusta(){
-  alert("¡MATCH! ❤️ A " + perfiles[indice].nombre + " también le gustaste. Ya podés chatear.");
-  verChat();
-}
-function verChat(){
-  document.getElementById('pantalla-perfiles').classList.add('hidden');
-  document.getElementById('pantalla-pagos').classList.add('hidden');
-  document.getElementById('pantalla-chat').classList.remove('hidden');
-}
-function verPagos(){
-  document.getElementById('pantalla-perfiles').classList.add('hidden');
-  document.getElementById('pantalla-pagos').classList.remove('hidden');
-}
-function volver(){
-  document.getElementById('pantalla-chat').classList.add('hidden');
-  document.getElementById('pantalla-pagos').classList.add('hidden');
-  document.getElementById('pantalla-perfiles').classList.remove('hidden');
-}
-function enviar(){
-  let t = document.getElementById('textoChat').value;
-  if(!t) return;
-  let div = document.createElement('div');
-  div.className = 'mensaje mio';
-  div.innerText = t;
-  document.getElementById('mensajes').appendChild(div);
-  document.getElementById('textoChat').value = '';
-}
-</script>
-</body>
-      </html>
+  if(indice >= perfiles.length){ indice = 
