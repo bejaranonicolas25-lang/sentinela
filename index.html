@@ -96,7 +96,7 @@ input,select,textarea{width:100%;padding:14px;margin:8px 0;border-radius:14px;bo
 
 <script>
 const SUPABASE_URL = "https://bgfginclhuejrwujzasu.supabase.co";
-const SUPABASE_KEY = "sb_publishable_BSsuVHJpV-9oC1Qk5Y5V3A_zO4YtR8v";
+const SUPABASE_KEY = "sb_publishable_BSsuVHJpMju-_ndwfuMIgg_uTaG1L7L";
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 let perfiles = [];
@@ -127,68 +127,4 @@ async function entrar(){
   localStorage.setItem('miCuenta',n);
   localStorage.setItem('miId',miId);
   document.getElementById('saludoUser').innerText="Hola "+n+"! Personas reales de La Plata";
-  document.getElementById('pantalla-registro').classList.add('hidden');
-  document.getElementById('pantalla-perfiles').classList.remove('hidden');
-  cargarPerfilesReales();
-}
-
-async function cargarPerfilesReales(){
-  document.getElementById('estadoPerfiles').innerText="Cargando personas reales... ⏳";
-  const { data, error } = await supabaseClient.from('usuarios').select('*').order('created_at',{ascending:false});
-  if(error){ document.getElementById('estadoPerfiles').innerText="Error: "+error.message; return; }
-  perfiles = (data||[]).filter(p=> String(p.id) !== String(miId) && p.nombre !== miNombre);
-  if(!miId) perfiles = data||[];
-  indice=0;
-  if(perfiles.length===0){
-    document.getElementById('zona-perfil').innerHTML='<div class="box" style="text-align:center"><h2>😔 Todavía no hay nadie más</h2><p>Sos la primera persona real acá.<br>Compartí el link con un amigo para que se registre y aparezca acá.</p></div>';
-    document.getElementById('contador').innerText="0 personas reales por ahora";
-    document.getElementById('estadoPerfiles').innerText="✅ Conectado a Supabase en vivo";
-  } else {
-    document.getElementById('estadoPerfiles').innerText="✅ Conectado a Supabase en vivo - "+perfiles.length+" personas reales";
-    mostrar();
-  }
-}
-
-function mostrar(){
-  if(perfiles.length==0) return;
-  if(indice>=perfiles.length) indice=0;
-  let p=perfiles[indice];
-  document.getElementById('zona-perfil').innerHTML=`
-    <div class="card">
-      <img src="${p.foto||'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600'}">
-      <h2 style="padding:0 16px">${p.nombre}, ${p.edad||''}</h2>
-      <div style="padding:0 16px"><span class="badge">📍 ${p.ciudad||'La Plata'} • REAL ✅</span> <span style="color:#00e676;font-size:12px">● Persona real</span></div>
-      <p>${p.bio||'Hola! Me registré en VIBRA.'}</p>
-    </div>`;
-  document.getElementById('contador').innerText="Persona real "+(indice+1)+" de "+perfiles.length;
-  document.getElementById('chatCon').innerText="Chateando con "+p.nombre;
-  document.getElementById('mensajes').innerHTML='<div class="mensaje">Hola! Vi tu perfil, sos real 😊</div>';
-}
-function pasar(){indice++; if(indice>=perfiles.length) indice=0; mostrar();}
-async function megusta(){
-  if(!perfiles[indice]) return;
-  if(miId){ await supabaseClient.from('likes').insert([{ de_usuario_id: miId, para_usuario_id: perfiles[indice].id }]); }
-  alert("¡Like enviado a "+perfiles[indice].nombre+"! ❤️ Si te devuelve el like, es MATCH real.");
-  verChat();
-}
-async function superLike(){
-  if(!perfiles[indice]) return;
-  if(miId){ await supabaseClient.from('likes').insert([{ de_usuario_id: miId, para_usuario_id: perfiles[indice].id }]); }
-  alert("⭐ ¡SÚPER LIKE enviado a "+perfiles[indice].nombre+"!");
-  verChat();
-}
-function verChat(){document.getElementById('pantalla-perfiles').classList.add('hidden');document.getElementById('pantalla-chat').classList.remove('hidden');}
-function volver(){document.getElementById('pantalla-chat').classList.add('hidden');document.getElementById('pantalla-perfiles').classList.remove('hidden');}
-function enviar(){let t=document.getElementById('textoChat').value; if(!t) return; let div=document.createElement('div'); div.className='mensaje mio'; div.innerText=t; document.getElementById('mensajes').appendChild(div); document.getElementById('textoChat').value='';}
-async function denunciar(){
-  let m=prompt("¿Por qué la denunciás?");
-  if(m && miId && perfiles[indice]){ await supabaseClient.from('denuncias').insert([{ denunciante_id: miId, denunciado_id: perfiles[indice].id, motivo: m }]); }
-  alert("Gracias. Denuncia guardada en Supabase. Persona bloqueada.");
-  indice++; mostrar(); volver();
-}
-function cerrarSesion(){localStorage.removeItem('miCuenta'); localStorage.removeItem('miId'); location.reload();}
-let cuentaGuardada=localStorage.getItem('miCuenta');
-if(cuentaGuardada){ miNombre=cuentaGuardada; miId=localStorage.getItem('miId'); document.getElementById('pantalla-portada').classList.add('hidden');document.getElementById('pantalla-perfiles').classList.remove('hidden');document.getElementById('saludoUser').innerText="Hola "+cuentaGuardada+"!"; cargarPerfilesReales(); }
-</script>
-</body>
-  </html>
+  document
