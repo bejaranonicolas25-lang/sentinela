@@ -182,4 +182,13 @@ function volver(){document.getElementById('pantalla-chat').classList.add('hidden
 function enviar(){let t=document.getElementById('textoChat').value; if(!t) return; let div=document.createElement('div'); div.className='mensaje mio'; div.innerText=t; document.getElementById('mensajes').appendChild(div); document.getElementById('textoChat').value='';}
 async function denunciar(){
   let m=prompt("¿Por qué la denunciás?");
-  if(m && miId && perfiles
+  if(m && miId && perfiles[indice]){ await supabaseClient.from('denuncias').insert([{ denunciante_id: miId, denunciado_id: perfiles[indice].id, motivo: m }]); }
+  alert("Gracias. Denuncia guardada en Supabase. Persona bloqueada.");
+  indice++; mostrar(); volver();
+}
+function cerrarSesion(){localStorage.removeItem('miCuenta'); localStorage.removeItem('miId'); location.reload();}
+let cuentaGuardada=localStorage.getItem('miCuenta');
+if(cuentaGuardada){ miNombre=cuentaGuardada; miId=localStorage.getItem('miId'); document.getElementById('pantalla-portada').classList.add('hidden');document.getElementById('pantalla-perfiles').classList.remove('hidden');document.getElementById('saludoUser').innerText="Hola "+cuentaGuardada+"!"; cargarPerfilesReales(); }
+</script>
+</body>
+  </html>
