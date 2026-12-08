@@ -21,13 +21,14 @@ body{margin:0;color:white;background:#0d0710}
 header{background:rgba(20,5,18,0.9);backdrop-filter:blur(12px);padding:14px;text-align:center;position:sticky;top:0;z-index:10;border-bottom:1px solid #ff2e6333}
 header b{font-size:24px;letter-spacing:3px;text-shadow:0 0 15px #ff2e63} header b span{color:#ff2e63}
 .container{max-width:430px;margin:auto;padding:14px}
-.card{background:linear-gradient(180deg,#2a1220,#1a0a16);border-radius:28px;overflow:hidden;padding-bottom:14px;border:1px solid #ff2e6344;box-shadow:0 15px 40px rgba(255,46,99,0.25)}
-.card img{width:100%;height:380px;object-fit:cover;background:#333}
-.card h2{margin:10px 0 0;font-size:26px}
+.card{background:linear-gradient(180deg,#2a1220,#1a0a16);border-radius:28px;overflow:hidden;padding-bottom:14px;border:1px solid #ff2e6344;box-shadow:0 15px 40px rgba(255,46,99,0.25);text-align:center}
+.card img{width:100%;height:380px;object-fit:cover;background:#333;display:block}
+.card h2{margin:12px 0 0;font-size:26px}
 .badge{display:inline-block;background:linear-gradient(90deg,#ff2e63,#ff6a00);padding:5px 14px;border-radius:20px;font-size:12px;margin-top:6px}
-.card p{color:#f0d9e2;margin:8px 16px;line-height:1.5}
+.card p{color:#f0d9e2;margin:10px 16px;line-height:1.5;font-size:14px}
 .btns{display:flex;justify-content:center;gap:10px;margin-top:14px}
-button{border:none;padding:14px 16px;border-radius:50px;font-size:15px;font-weight:700;cursor:pointer}
+button{border:none;padding:14px 16px;border-radius:50px;font-size:15px;font-weight:700;cursor:pointer;transition:transform 0.1s}
+button:active{transform:scale(0.97)}
 .no{background:#3a3a3a;color:white}
 .si{background:linear-gradient(90deg,#ff2e63,#ff6a00);color:white}
 .super{background:#ffcc00;color:black}
@@ -38,19 +39,19 @@ button{border:none;padding:14px 16px;border-radius:50px;font-size:15px;font-weig
 .privacidad-row{display:flex;justify-content:space-between;align-items:center;background:#1e0f1a;padding:12px 14px;border-radius:14px;margin-top:8px;border:1px solid #333}
 .privacidad-row b{font-size:14px}
 .privacidad-row span{font-size:11px;color:#bbb;display:block}
-.switch{position:relative;width:52px;height:28px;background:#444;border-radius:30px;cursor:pointer;flex-shrink:0}
+.switch{position:relative;width:52px;height:28px;background:#444;border-radius:30px;cursor:pointer;flex-shrink:0;transition:background 0.2s}
 .switch.on{background:#00c853}
-.switch:after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;background:white;border-radius:50%}
+.switch:after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;background:white;border-radius:50%;transition:left 0.2s}
 .switch.on:after{left:27px}
 .premium-box{background:linear-gradient(135deg,#3a0a25,#1a0a2e);border:2px solid #ffcc00;border-radius:22px;padding:18px;text-align:center;margin-top:14px}
-.trial-box{background:linear-gradient(90deg,#00c853,#00e676);color:white;border-radius:18px;padding:14px;text-align:center;margin-top:12px;font-weight:700}
+.trial-box{background:linear-gradient(90deg,#00c853,#00e676);color:white;border-radius:18px;padding:14px;text-align:center;margin-top:12px;margin-bottom:12px;font-weight:700}
 .trial-box.vencido{background:linear-gradient(90deg,#ff2e63,#ff6a00)}
 input,select,textarea{width:100%;padding:14px;margin:8px 0;border-radius:16px;border:1px solid #444;background:#fff;color:#111;font-size:15px}
 .box{background:linear-gradient(180deg,#24101f,#160a14);padding:18px;border-radius:22px;margin-top:14px;border:1px solid #ff2e6333}
-.mensaje{background:#333;padding:11px;border-radius:14px;margin:6px 0}
+.mensaje{background:#333;padding:11px 14px;border-radius:14px;margin:6px 0;max-width:85%;word-wrap:break-word}
 .mensaje img,.mensaje video{width:100%;border-radius:12px;margin-top:6px}
-.mio{background:linear-gradient(90deg,#ff2e63,#ff6a00)}
-.hidden{display:none}
+.mio{background:linear-gradient(90deg,#ff2e63,#ff6a00);margin-left:auto}
+.hidden{display:none !important}
 .small{font-size:12px;color:#d8b9c8;text-align:center;line-height:1.5}
 .link{color:#ff8ab0;text-decoration:underline;cursor:pointer;font-size:13px;display:block;text-align:center;margin-top:10px}
 .tabs{display:flex;gap:8px;margin-bottom:8px}
@@ -58,22 +59,23 @@ input,select,textarea{width:100%;padding:14px;margin:8px 0;border-radius:16px;bo
 .tabs button.activo{background:linear-gradient(90deg,#ff2e63,#ff6a00)}
 .btn-google{background:white;color:#111;width:100%;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px}
 .btn-apple{background:black;color:white;border:1px solid #555;width:100%;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px}
-.btn-foto{background:#2a1220;border:2px dashed #ff2e63;color:white;width:100%;padding:16px}
+.btn-foto{background:#2a1220;border:2px dashed #ff2e63;color:white;width:100%;padding:16px;margin-top:8px}
 #previewFoto{width:100%;height:240px;object-fit:cover;border-radius:18px;margin-top:8px;display:none}
 .divisor{text-align:center;color:#aaa;font-size:12px;margin:14px 0}
 .hero-mini{border-radius:22px;overflow:hidden;margin-bottom:12px;position:relative}
 .hero-mini img{width:100%;height:160px;object-fit:cover;display:block}
 .hero-mini div{position:absolute;bottom:0;left:0;right:0;padding:12px;background:linear-gradient(to top, rgba(0,0,0,0.85), transparent)}
 .watermark{position:relative}
-.watermark:after{content:"VIBRA ❤️";position:absolute;bottom:12px;right:12px;background:rgba(0,0,0,0.6);padding:4px 10px;border-radius:20px;font-size:11px}
+.watermark:after{content:"VIBRA ❤️";position:absolute;bottom:12px;right:12px;background:rgba(0,0,0,0.6);padding:4px 10px;border-radius:20px;font-size:11px;pointer-events:none}
 .log-item{background:#1e0f1a;padding:10px 12px;border-radius:12px;margin-top:6px;font-size:12px;border-left:3px solid #ff2e63}
 .galeria{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .galeria img,.galeria video{width:100%;height:160px;object-fit:cover;border-radius:16px;border:1px solid #ff2e6344}
-.perfil-cover{border-radius:22px;overflow:hidden;position:relative}
-.perfil-cover img{width:100%;height:220px;object-fit:cover}
+.perfil-cover{border-radius:22px;overflow:hidden;position:relative;margin-top:10px}
+.perfil-cover img{width:100%;height:220px;object-fit:cover;display:block}
 .perfil-cover div{position:absolute;bottom:0;left:0;right:0;padding:14px;background:linear-gradient(to top, rgba(0,0,0,0.9), transparent)}
 .video-call-btn{background:linear-gradient(90deg,#7b2ff7,#009ee3);color:white;width:100%;margin-top:10px}
 .privado-aviso{background:#1a2e1a;border:1px solid #00c853;border-radius:14px;padding:10px;font-size:12px;text-align:center;margin-top:10px;color:#a8ffc8}
+#mensajes{max-height:280px;overflow-y:auto;margin:10px 0;display:flex;flex-direction:column}
 </style>
 </head>
 <body>
@@ -95,7 +97,7 @@ input,select,textarea{width:100%;padding:14px;margin:8px 0;border-radius:16px;bo
 </div>
 
 <div id="pantalla-auth" class="hidden"><div class="container">
-  <div class="hero-mini"><img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=800"><div><b style="font-size:18px">7 días gratis para vos 💖</b><br><span style="font-size:12px;color:#ddd">Tu página con fotos, videos y video llamadas</span></div></div>
+  <div class="hero-mini"><img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=800" alt="Pareja"><div><b style="font-size:18px">7 días gratis para vos 💖</b><br><span style="font-size:12px;color:#ddd">Tu página con fotos, videos y video llamadas</span></div></div>
   <div class="box">
   <h2 style="margin:0">VIBRA ❤️</h2>
   <p style="color:#d8b9c8;font-size:13px">Tu cuenta real, con contraseña y recuperación.</p>
@@ -108,15 +110,15 @@ input,select,textarea{width:100%;padding:14px;margin:8px 0;border-radius:16px;bo
   </div>
   <div id="formCrear">
     <input id="regNombre" placeholder="Tu nombre">
-    <input id="regEdad" type="number" placeholder="Tu edad (solo +18)">
+    <input id="regEdad" type="number" min="18" max="99" placeholder="Tu edad (solo +18)">
     <input id="regEmail" type="email" placeholder="Tu email - ej: tu@gmail.com">
-    <input id="regPass" type="password" placeholder="Creá una contraseña (mínimo 6)">
+    <input id="regPass" type="password" minlength="6" placeholder="Creá una contraseña (mínimo 6)">
     <select id="regCiudad"><option>La Plata</option><option>Buenos Aires</option><option>Córdoba</option><option>Rosario</option><option>Mendoza</option><option>Otra ciudad</option></select>
-    <button class="btn-foto" onclick="document.getElementById('inputFoto').click()">📸 Elegir foto de Galería o Cámara</button>
-    <input type="file" id="inputFoto" accept="image/*" capture="user" style="display:none" onchange="previsualizarFoto(this)">
-    <img id="previewFoto">
+    <button class="btn-foto" type="button" onclick="document.getElementById('inputFoto').click()">📸 Elegir foto de Galería o Cámara</button>
+    <input type="file" id="inputFoto" accept="image/*" style="display:none" onchange="previsualizarFoto(this)">
+    <img id="previewFoto" alt="Vista previa">
     <textarea id="regBio" placeholder="Contame algo de vos..."></textarea>
-    <label style="font-size:12px;color:#ddd"><input type="checkbox" id="aceptoLimites" style="width:auto"> Acepto que cada usuario decide sus propios límites. No es no.</label>
+    <label style="font-size:12px;color:#ddd;display:flex;align-items:center;gap:8px;margin:8px 0"><input type="checkbox" id="aceptoLimites" style="width:auto;margin:0"> Acepto que cada usuario decide sus propios límites. No es no.</label>
     <button class="si" style="width:100%" onclick="crearCuenta()">Crear mi cuenta - 7 días gratis ➡️</button>
   </div>
   <div id="formLogin" class="hidden">
@@ -133,7 +135,7 @@ input,select,textarea{width:100%;padding:14px;margin:8px 0;border-radius:16px;bo
   <header><b>VIBRA<span>❤️</span></b><p id="saludoUser" style="margin:0;font-size:11px;color:#ccc">Hola!</p></header>
   <div class="container">
     <div id="cajaTrial" class="trial-box">🎁 Estás en tus 7 días gratis</div>
-    <div class="hero-mini"><img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800"><div><b>Personas reales cerca tuyo en La Plata 📍</b><br><span style="font-size:12px;color:#ddd">Solo ves lo que cada uno decidió mostrar</span></div></div>
+    <div class="hero-mini"><img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800" alt="Personas"><div><b id="tituloZona">Personas reales cerca tuyo 📍</b><br><span style="font-size:12px;color:#ddd">Solo ves lo que cada uno decidió mostrar</span></div></div>
     <div id="zona-perfil"></div>
     <div class="btns">
       <button class="no" onclick="pasar()">✖️ Pasar</button>
@@ -165,13 +167,17 @@ input,select,textarea{width:100%;padding:14px;margin:8px 0;border-radius:16px;bo
 <div id="pantalla-mipagina" class="hidden"><div class="container"><div class="box">
   <h2 style="margin:0">⭐ Mi Página</h2>
   <p class="small" style="text-align:left">Acá subís lo que VOS querés mostrar. Si no querés mostrar algo, no lo subís y no se ve.</p>
-  <div class="perfil-cover"><img id="miFotoCover" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600"><div><b id="miNombrePagina" style="font-size:20px">Tu nombre</b><br><span id="miBioPagina" style="font-size:12px;color:#ddd">Tu bio</span></div></div>
+  <div class="perfil-cover"><img id="miFotoCover" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600" alt="Portada"><div><b id="miNombrePagina" style="font-size:20px">Tu nombre</b><br><span id="miBioPagina" style="font-size:12px;color:#ddd">Tu bio</span></div></div>
   <button class="btn-foto" style="margin-top:12px" onclick="document.getElementById('inputFotoPagina').click()">📸 Subir foto a mi página</button>
   <input type="file" id="inputFotoPagina" accept="image/*" style="display:none" onchange="subirFotoPagina(this)">
   <button class="btn-foto" onclick="document.getElementById('inputVideoPagina').click()">🎥 Subir video a mi página</button>
   <input type="file" id="inputVideoPagina" accept="video/*" style="display:none" onchange="subirVideoPagina(this)">
   <button class="video-call-btn" onclick="hacerVideoLlamada()">📹 Hacer video llamada - No se graba</button>
-  <div style="display:flex;gap:8px;margin-top:12px"><button class="si" style="flex:1" onclick="filtrarGaleria('todo')">Todo</button><button class="no" style="flex:1" onclick="filtrarGaleria('fotos')">Fotos</button><button class="no" style="flex:1" onclick="filtrarGaleria('videos')">Videos</button></div>
+  <div style="display:flex;gap:8px;margin-top:12px">
+    <button id="btnFiltroTodo" class="si" style="flex:1" onclick="filtrarGaleria('todo')">Todo</button>
+    <button id="btnFiltroFotos" class="no" style="flex:1" onclick="filtrarGaleria('fotos')">Fotos</button>
+    <button id="btnFiltroVideos" class="no" style="flex:1" onclick="filtrarGaleria('videos')">Videos</button>
+  </div>
   <div id="galeria" class="galeria"></div>
   <p id="sinContenido" class="small">Todavía no subiste nada. Subí tu primera foto o video 💖</p>
   <button class="no" style="width:100%;margin-top:12px" onclick="volverDeMiPagina()">⬅️ Volver a perfiles</button>
@@ -216,8 +222,4 @@ input,select,textarea{width:100%;padding:14px;margin:8px 0;border-radius:16px;bo
   <p id="chatCon" style="color:#bbb"></p>
   <div class="privado-aviso">🔒 Este chat es privado. No se guarda. Cuando salís, se borra. Nadie lo puede ver, ni VIBRA.</div>
   <div id="mensajes"></div>
-  <input id="textoChat" placeholder="Escribí algo copado...">
-  <div style="display:flex;gap:8px"><button class="no" style="flex:1" onclick="document.getElementById('inputChatFoto').click()">📸 Foto</button><button class="no" style="flex:1" onclick="document.getElementById('inputChatVideo').click()">🎥 Video</button><button class="no" style="flex:1" onclick="hacerVideoLlamada()">📹 Llamada</button></div>
-  <input type="file" id="inputChatFoto" accept="image/*" style="display:none" onchange="enviarFotoChat(this)">
-  <input type="file" id="inputChatVideo" accept="video/*" style="display:none" onchange="enviarVideoChat(this)">
-  <button class="si" style="width:100%;margin-top:8px" 
+  <input id="textoChat" placeholder="Escribí al
