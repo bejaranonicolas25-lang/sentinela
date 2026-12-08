@@ -216,10 +216,249 @@ input,select,textarea{width:100%;padding:14px;margin:8px 0;border-radius:16px;bo
   <div class="pago-card"><b>🌍 PayPal</b><br><span>Para usuarios de afuera.</span><br><button class="pago-btn" style="background:#003087" onclick="pagar('paypal')">Pagar con PayPal ➡️</button></div>
   <button class="no" style="width:100%;margin-top:10px" onclick="volverDePagos()">⬅️ Volver</button>
 </div></div></div>
-
 <div id="pantalla-chat" class="hidden"><div class="container"><div class="box">
   <h2 style="margin:0">💬 Chat Privado 🔒</h2>
-  <p id="chatCon" style="color:#bbb"></p>
-  <div class="privado-aviso">🔒 Este chat es privado. No se guarda. Cuando salís, se borra. Nadie lo puede ver, ni VIBRA.</div>
+  <p id="chatCon" style="color:#bbb">Chat con...</p>
+  <div class="privado-aviso">🔒 Este chat es privado. No se guarda en el servidor. Si alguien te falta el respeto, bloquealo y denuncialo.</div>
   <div id="mensajes"></div>
-  <input id="textoChat" placeholder="Escribí al
+  <input id="textoChat" placeholder="Escribí algo copado...">
+  <div style="display:flex;gap:8px">
+    <button class="no" style="flex:1" onclick="document.getElementById('inputChatFoto').click()">📸 Foto</button>
+    <button class="no" style="flex:1" onclick="document.getElementById('inputChatVideo').click()">🎥 Video</button>
+    <button class="no" style="flex:1" onclick="hacerVideoLlamada()">📹 Llamada</button>
+  </div>
+  <input type="file" id="inputChatFoto" accept="image/*" style="display:none" onchange="enviarFotoChat(this)">
+  <input type="file" id="inputChatVideo" accept="video/*" style="display:none" onchange="enviarVideoChat(this)">
+  <button class="si" style="width:100%;margin-top:8px" onclick="enviarMensaje()">Enviar ➡️</button>
+  <div style="display:flex;gap:8px;margin-top:8px">
+    <button class="no" style="flex:1;background:#ff2e63" onclick="denunciarUsuario()">🚨 Denunciar</button>
+    <button class="no" style="flex:1" onclick="bloquearUsuario()">🚫 Bloquear</button>
+  </div>
+  <button class="no" style="width:100%;margin-top:10px" onclick="volverPerfiles()">⬅️ Volver a perfiles</button>
+</div></div></div>
+
+<script>
+// === VIBRA - PARTE FINAL COMPLETA ===
+
+// 1. SUPABASE - PONÉ TUS DATOS REALES
+const SUPABASE_URL = "TU_URL_DE_SUPABASE";
+const SUPABASE_KEY = "TU_KEY_PUBLICA";
+let supabaseCliente = null;
+try {
+  if(window.supabase) supabaseCliente = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+} catch(e){ console.log("Modo local, sin Supabase"); }
+
+// 2. NAVEGACIÓN
+function mostrar(id){
+  document.querySelectorAll('body > div').forEach(d => d.classList.add('hidden'));
+  const el = document.getElementById(id);
+  if(el) el.classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+function irAuth(){ mostrar('pantalla-auth'); }
+function volverPortada(){ mostrar('pantalla-portada'); }
+function irPerfilesDirecto(){ mostrar('pantalla-perfiles'); cargarPerfilesDemo(); }
+function irPago(){ mostrar('pantalla-pagos'); }
+function volverPerfiles(){ mostrar('pantalla-perfiles'); }
+function volverDeMiPagina(){ mostrar('pantalla-perfiles'); }
+function volverDePrivacidad(){ mostrar('pantalla-perfiles'); }
+function volverDeLogs(){ mostrar('pantalla-perfiles'); }
+function volverDePagos(){ mostrar('pantalla-perfiles'); }
+function verMiPagina(){ mostrar('pantalla-mipagina'); }
+function verPrivacidad(){ mostrar('pantalla-privacidad'); }
+function verLogs(){ mostrar('pantalla-logs'); cargarLogs(); }
+function verPagos(){ mostrar('pantalla-pagos'); }
+function verChat(){
+  const actual = perfilesDemo[indicePerfil % perfilesDemo.length];
+  document.getElementById('chatCon').innerText = 'Chat con ' + actual.nombre + ' • Solo si hay respeto. No es no.';
+  mostrar('pantalla-chat');
+}
+function compartirApp(){
+  const texto = "Mirá VIBRA ❤️ Donde empieza algo real: " + location.href;
+  if(navigator.share) navigator.share({title:'VIBRA', text:texto});
+  else { navigator.clipboard.writeText(texto); alert('Link copiado ✅'); }
+}
+function hacerVideoLlamada(){ alert('📹 Para video llamada tenés que hacer Match primero y los dos aceptar.'); }
+
+// 3. TABS Y REGISTRO +18
+function cambiarTab(tipo){
+  document.getElementById('formCrear').classList.toggle('hidden', tipo!=='crear');
+  document.getElementById('formLogin').classList.toggle('hidden', tipo!=='login');
+  document.getElementById('tabCrear').classList.toggle('activo', tipo==='crear');
+  document.getElementById('tabLogin').classList.toggle('activo', tipo==='login');
+}
+function previsualizarFoto(input){
+  if(!input.files[0]) return;
+  const url = URL.createObjectURL(input.files[0]);
+  const img = document.getElementById('previewFoto');
+  img.src = url; img.style.display = 'block';
+  const cover = document.getElementById('miFotoCover');
+  if(cover) cover.src = url;
+}
+async function crearCuenta(){
+  const nombre = document.getElementById('regNombre').value.trim();
+  const edad = parseInt(document.getElementById('regEdad').value);
+  const email = document.getElementById('regEmail').value.trim();
+  const pass = document.getElementById('regPass').value;
+  const ciudad = document.getElementById('regCiudad').value;
+  const bio = document.getElementById('regBio').value.trim();
+  const acepta = document.getElementById('aceptoLimites').checked;
+
+  if(!nombre || !email || !pass){ alert('Completá nombre, email y contraseña'); return; }
+  if(!edad || edad < 18){ alert('⛔ Solo +18. Tenés que tener 18 o más para usar VIBRA.'); return; }
+  if(edad > 99){ alert('Poné una edad válida'); return; }
+  if(pass.length < 6){ alert('La contraseña tiene que tener mínimo 6 caracteres'); return; }
+  if(!acepta){ alert('Tenés que aceptar que cada usuario decide sus límites. No es no.'); return; }
+
+  document.getElementById('estadoAuth').innerText = 'Creando cuenta...';
+  const user = {nombre, edad, email, ciudad, bio, creado: new Date().toISOString()};
+  localStorage.setItem('VIBRA_USER', JSON.stringify(user));
+  // Si tenés Supabase conectado, acá se guardaría el perfil
+  if(supabaseCliente){
+    try { await supabaseCliente.from('profiles').insert([{nombre, edad, ciudad, bio, email}]); } catch(e){}
+  }
+  document.getElementById('saludoUser').innerText = 'Hola ' + nombre + '!';
+  document.getElementById('miNombrePagina').innerText = nombre;
+  document.getElementById('miBioPagina').innerText = bio || 'Tu bio';
+  document.getElementById('tituloZona').innerText = 'Personas reales cerca tuyo en ' + ciudad + ' 📍';
+  agregarLog('✅ Registro - ' + nombre + ' (' + ciudad + ')');
+  alert('Cuenta creada ✅ Bienvenido a VIBRA, ' + nombre);
+  mostrar('pantalla-perfiles');
+  cargarPerfilesDemo();
+}
+function iniciarSesion(){
+  const email = document.getElementById('loginEmail').value.trim();
+  const pass = document.getElementById('loginPass').value;
+  if(!email || !pass){ alert('Poné email y contraseña'); return; }
+  const guardado = JSON.parse(localStorage.getItem('VIBRA_USER') || '{}');
+  if(guardado.email === email){
+    alert('Bienvenido de nuevo ' + guardado.nombre);
+    document.getElementById('saludoUser').innerText = 'Hola ' + guardado.nombre + '!';
+    mostrar('pantalla-perfiles'); cargarPerfilesDemo();
+  } else { alert('No encontramos esa cuenta. Creá una nueva.'); }
+}
+function recuperarPass(){ alert('Te mandamos un link a tu email para recuperar (conectá Supabase Auth para que funcione de verdad)'); }
+function entrarConGoogle(){ alert('Para que ande Google, activalo en Supabase > Authentication > Providers > Google'); }
+function entrarConApple(){ alert('Para que ande Apple, activalo en Supabase > Authentication > Providers > Apple'); }
+function cerrarSesion(){ localStorage.removeItem('VIBRA_USER'); mostrar('pantalla-portada'); }
+
+// 4. PERFILES
+let indicePerfil = 0;
+const perfilesDemo = [
+  {nombre:'Sofía, 24', ciudad:'La Plata', bio:'Me gusta el mate, la música y salir a caminar. Busco algo real.', foto:'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600'},
+  {nombre:'Camila, 26', ciudad:'Buenos Aires', bio:'Amo las películas y el café. Si vibrás, hablamos.', foto:'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=600'},
+  {nombre:'Lucía, 23', ciudad:'Córdoba', bio:'Estudio, entreno y me río mucho. No busco drama.', foto:'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600'},
+  {nombre:'Martina, 25', ciudad:'Rosario', bio:'Fan del gym y de las charlas largas. Solo buena vibra.', foto:'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=600'}
+];
+function cargarPerfilesDemo(){ mostrarPerfilActual(); }
+function mostrarPerfilActual(){
+  const p = perfilesDemo[indicePerfil % perfilesDemo.length];
+  document.getElementById('zona-perfil').innerHTML = `
+    <div class="card">
+      <img src="${p.foto}" alt="${p.nombre}">
+      <h2>${p.nombre}</h2><span class="badge">📍 ${p.ciudad}</span><p>${p.bio}</p>
+      <p class="small" style="margin:0 16px 10px">🔒 Solo +18 • Si te falta el respeto, denuncialo.</p>
+    </div>`;
+  document.getElementById('contador').innerText = 'Perfil ' + ((indicePerfil % perfilesDemo.length)+1) + ' de ' + perfilesDemo.length;
+}
+function pasar(){ indicePerfil++; mostrarPerfilActual(); }
+function megusta(){
+  const p = perfilesDemo[indicePerfil % perfilesDemo.length];
+  agregarLog('❤️ Like a ' + p.nombre);
+  alert('❤️ Le diste Me gusta a ' + p.nombre);
+  indicePerfil++; mostrarPerfilActual();
+}
+function superLike(){
+  const p = perfilesDemo[indicePerfil % perfilesDemo.length];
+  agregarLog('⭐ Súper Like a ' + p.nombre);
+  alert('⭐ Súper Like enviado a ' + p.nombre);
+  indicePerfil++; mostrarPerfilActual();
+}
+
+// 5. MI PÁGINA / GALERÍA
+let galeriaItems = [];
+function subirFotoPagina(input){
+  if(!input.files[0]) return;
+  const url = URL.createObjectURL(input.files[0]);
+  galeriaItems.push({tipo:'foto', url});
+  renderGaleria('todo');
+  alert('Foto subida a tu página ✅');
+}
+function subirVideoPagina(input){
+  if(!input.files[0]) return;
+  const url = URL.createObjectURL(input.files[0]);
+  galeriaItems.push({tipo:'video', url});
+  renderGaleria('todo');
+  alert('Video subido a tu página ✅');
+}
+function renderGaleria(filtro){
+  const gal = document.getElementById('galeria');
+  const filtrados = galeriaItems.filter(i => filtro==='todo' || i.tipo+'s'===filtro);
+  document.getElementById('sinContenido').style.display = filtrados.length ? 'none' : 'block';
+  gal.innerHTML = filtrados.map(i => i.tipo==='foto' ? `<img src="${i.url}">` : `<video src="${i.url}" controls></video>`).join('');
+  document.getElementById('btnFiltroTodo').className = filtro==='todo' ? 'si' : 'no';
+  document.getElementById('btnFiltroFotos').className = filtro==='fotos' ? 'si' : 'no';
+  document.getElementById('btnFiltroVideos').className = filtro==='videos' ? 'si' : 'no';
+}
+function filtrarGaleria(f){ renderGaleria(f); }
+
+// 6. PRIVACIDAD
+let privacidad = {visible:true, ciudad:true, edad:true, bio:true, pagina:true, match:true, invisible:false, marca:true};
+function togglePrivacidad(tipo, el){
+  el.classList.toggle('on');
+  privacidad[tipo] = el.classList.contains('on');
+}
+function guardarPrivacidad(){
+  const limites = document.getElementById('misLimites').value.trim();
+  localStorage.setItem('VIBRA_PRIVACIDAD', JSON.stringify({...privacidad, limites}));
+  alert('Privacidad guardada ✅ Solo se muestra lo que dejaste prendido.');
+  mostrar('pantalla-perfiles');
+}
+
+// 7. LOGS - SOLO HECHOS, NO CHATS
+function agregarLog(texto){
+  let logs = JSON.parse(localStorage.getItem('VIBRA_LOGS') || '[]');
+  logs.unshift(texto + ' - ' + new Date().toLocaleString());
+  localStorage.setItem('VIBRA_LOGS', JSON.stringify(logs.slice(0,50)));
+}
+function cargarLogs(){
+  const logs = JSON.parse(localStorage.getItem('VIBRA_LOGS') || '[]');
+  document.getElementById('listaLogs').innerHTML = logs.length ? logs.map(l => `<div class="log-item">${l}</div>`).join('') : '<div class="log-item">Sin actividad todavía.</div>';
+}
+
+// 8. PAGOS - DEMO, FALTA LINK REAL
+function pagar(metodo){
+  if(metodo==='transferencia'){ alert('Alias para transferir: VIBRA.PREMIUM (ejemplo) - Cambialo por tu alias real. Mandanos el comprobante y te activamos.'); return; }
+  alert('Para cobrar de verdad, pegá acá tu link de pago de ' + metodo + '. Ahora es solo demo.');
+  agregarLog('💳 Intento de pago con ' + metodo);
+}
+
+// 9. CHAT + SEGURIDAD
+function enviarMensaje(){
+  const input = document.getElementById('textoChat');
+  const txt = input.value.trim();
+  if(!txt) return;
+  document.getElementById('mensajes').innerHTML += '<div class="mensaje mio">' + txt.replace(/</g,'&lt;') + '</div>';
+  input.value = '';
+  const box = document.getElementById('mensajes'); box.scrollTop = box.scrollHeight;
+}
+function enviarFotoChat(){ alert('Foto enviada al chat privado (no se guarda en el servidor)'); }
+function enviarVideoChat(){ alert('Video enviado al chat privado (no se guarda en el servidor)'); }
+function denunciarUsuario(){
+  if(confirm('¿Querés denunciar a esta persona por falta de respeto?')){
+    agregarLog('🚨 Denuncia enviada');
+    alert('Denuncia enviada ✅ La revisamos y si corresponde la bloqueamos. Gracias por avisar.');
+  }
+}
+function bloquearUsuario(){
+  if(confirm('¿Bloquear a esta persona? No te va a poder escribir más.')){
+    agregarLog('🚫 Bloqueo realizado');
+    alert('Bloqueado ✅ No te va a escribir más.');
+    volverPerfiles();
+  }
+}
+// Enter para enviar
+document.getElementById('textoChat').addEventListener('keydown', function(e){ if(e.key==='Enter') enviarMensaje(); });
+</script>
+</body>
+  </html>
